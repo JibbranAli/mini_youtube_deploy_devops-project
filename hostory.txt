@@ -1,0 +1,98 @@
+    1  yum install docker -y && systemctl start docker 
+    2  systemctl start docker 
+    3  docke images
+    4  docker images
+    5  ls
+    6  mkdir backend 
+    7  cd backend/
+    8  ls
+    9  vim app.py
+   10  cat app.py 
+   11  ls
+   12  vim Dockerfile
+   13  ls
+   14  vim Dockerfile
+   15  ls
+   16  cd ..
+   17  ls
+   18  mkdir frontend
+   19  cd frontend/
+   20  vim index.html
+   21  ls
+   22  cd ..
+   23  ls
+   24  docker network ls
+   25  docker network  create yotube_net
+   26  pwd
+   27  mkdir pgdata
+   28  ls
+   29  cd pgdata/
+   30  pwd
+   31  docker run -dit --name=youtube_db  --network yotube_net  -e POSTGRES_PASSWORD=passs123  -e POSTGRES_DB=youtube -v /root/pgdata:/var/lib/postgresql/data  postgres:15
+   32  docker ps -a
+   33  docker  exec -i youtube_db  -U postgres -d youtube <<'SQL'
+docker  exec -i youtube_db  -U postgres -d youtube <<'SQL'
+
+   34  docker  exec -i youtube_db  -U postgres -d youtube <<'SQL'
+CREATE TABLE IF NOT EXISTS videos (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  filename TEXT NOT NULL
+);
+
+INSERT INTO videos (title, filename) VALUES
+  ('Cute Cat Compilation', 'cat.mp4'),
+  ('Intro to Docker', 'docker_intro.mp4');
+SQL
+
+   35  docker  exec -i youtube_db psql  -U postgres -d youtube <<'SQL'
+CREATE TABLE IF NOT EXISTS videos (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  filename TEXT NOT NULL
+);
+
+INSERT INTO videos (title, filename) VALUES
+  ('Cute Cat Compilation', 'cat.mp4'),
+  ('Intro to Docker', 'docker_intro.mp4');
+SQL
+
+   36  docker  exec -i youtube_db psql  -U postgres -d youtube -c "SELECT * FROM videos" 
+   37  docker ps -a
+   38  ls
+   39  cd ..
+   40  ls
+   41  docker build -t youtube_bacend ./backend/
+   42  docker images 
+   43  docke rimages
+   44  docker images
+   45  docker run -dit  --name  backend  --network  yotube_net -p 5000:5000 -e DB_HOST=youtube_db -e DB_USER=postgres -e DB_USER=passs123 -e DB_NAME=youtube youtube_bacend
+   46  docker ps -a
+   47  ls
+   48  ls 
+   49  cd frontend/
+   50  ls
+   51  pwd
+   52  docker run -dit  --name frontend --network  yotube_net  -p 8080:80 -v  /root/frontend:/usr/share/nginx/html:ro nginx
+   53  docker ps
+   54  history 
+   55  docker ps 
+   56   docker rm -f backend
+   57  docker run -dit  --name  backend  --network  yotube_net -p 5000:5000 -e DB_HOST=youtube_db -e DB_USER=postgres -e DB_PASSWORD=passs123 -e DB_NAME=youtube youtube_bacend
+   58  docker rm -f  frontend
+   59  docker run -dit  --name frontend --network  yotube_net  -p 8080:80 -v  /root/frontend:/usr/share/nginx/html:ro nginx
+   60  docker ps 
+   61  docker logs backend
+   62  cd ..
+   63  ls
+   64  cd backend/
+   65  ls
+   66  cat Dockerfile 
+   67  cd ..
+   68  ls
+   69  cd frontend/n
+   70  cd frontend/
+   71  ls
+   72  cd 
+   73  ls
+   74  history 
